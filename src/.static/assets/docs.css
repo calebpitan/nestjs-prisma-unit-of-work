@@ -1,0 +1,13 @@
+@import url('https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css');
+
+@font-face {
+    font-family: 'Fira Code';
+    src: url('/static/assets/FiraCode-Regular.woff2') format('woff2');
+}
+
+.swagger-ui .code,
+.swagger-ui code,
+.swagger code[class='language-*'] {
+    font-family: 'Fira Code', menlo, monospace, monaco;
+    font-weight: 500;
+}

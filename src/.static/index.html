@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+    <head>
+        <title>NestJS + Prisma Unit of Work Sample</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <style type="text/tailwindcss">
+            @theme inline {
+                --color-clifford: #5e0091;
+                --color-background: var(--background);
+                --color-foreground: var(--foreground);
+            }
+
+            :root {
+                --background: oklch(1 0 0);
+                --foreground: oklch(0.141 0.005 285.823);
+            }
+
+            .pattern::after {
+                content: '';
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+                background-color: transparent;
+                background-image:
+                    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+                background-size: 40px 40px; /* grid cell size */
+            }
+        </style>
+    </head>
+
+    <body class="h-full">
+        <div
+            class="pattern h-dvh flex flex-col items-center justify-center bg-muted dark:bg-background bg-radial-[at_80%_75%] mask-radial-at-bottom-left from-fuchsia-300 via-indigo-300 to-orange-200"
+        >
+            <div class="max-w-lg space-y-8 px-4">
+                <div class="text-center">
+                    <h1 class="text-4xl font-bold text-clifford/90 mb-5">
+                        Welcome to NestJS + Prisma Unit of Work Example Application
+                    </h1>
+                    <p class="text-lg font-light text-foreground/80">
+                        This app shows the Unit of Work pattern in use with Prisma, leveraging
+                        NestJS dependency injection pattern to achieve a very straightforward setup.
+                    </p>
+                </div>
+                <div class="flex justify-center">
+                    <a
+                        href="/api/docs"
+                        class="text-white bg-black/80 bg-gradient-to-b from-zinc-600 to-black h-10 w-40 flex items-center justify-center rounded-full hover:bg-black/90 hover:from-zinc-700 active:scale-95 transition duration-300 ease-in-out border-1 border-zinc-500"
+                    >
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

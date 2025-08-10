@@ -1,0 +1,84 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator nestjsDto {
+  provider                        = "prisma-generator-nestjs-dto"
+  output                          = "../src/generated/nestjs-dto"
+  outputToNestJsResourceStructure = true
+  classValidation                 = true
+  prismaClientImportPath          = "../src/generated/prisma"
+  prettier                        = true
+  fileNamingStyle                 = kebab
+}
+
+model User {
+  id        String    @id @default(ulid())
+  /// @DtoUpdateHidden
+  /// @IsEmail()
+  email     String // partial @unique where not deleted
+  /// @DtoUpdateHidden
+  /// @MinLength(8)
+  password  String
+  firstName String
+  lastName  String
+  /// @DtoUpdateHidden
+  username  String // partial @unique where not deleted
+  posts     Post[]
+  /// @DtoCreateHidden
+  /// @DtoUpdateHidden
+  createdAt DateTime  @default(now()) @db.Timestamptz()
+  /// @DtoCreateHidden
+  /// @DtoUpdateHidden
+  updatedAt DateTime  @updatedAt @db.Timestamptz()
+  /// @DtoCreateHidden
+  /// @DtoUpdateHidden
+  deletedAt DateTime? @db.Timestamptz()
+
+  @@map("users")
+}
+
+model Post {
+  id        String    @id @default(ulid())
+  content   String
+  author    User      @relation(fields: [authorId], references: [id])
+  authorId  String
+  /// @DtoCreateHidden
+  /// @DtoUpdateHidden
+  createdAt DateTime  @default(now()) @db.Timestamptz()
+  /// @DtoCreateHidden
+  /// @DtoUpdateHidden
+  updatedAt DateTime  @updatedAt @db.Timestamptz()
+  /// @DtoCreateHidden
+  /// @DtoUpdateHidden
+  deletedAt DateTime? @db.Timestamptz()
+
+  @@map("posts")
+}
+
+model OutboxMessage {
+  id          String    @id @default(ulid())
+  /// @DtoOverrideType(unknown)
+  payload     Json
+  processedAt DateTime? @db.Timestamptz()
+  /// @DtoCreateHidden
+  /// @DtoUpdateHidden
+  createdAt   DateTime  @default(now()) @db.Timestamptz()
+  /// @DtoCreateHidden
+  /// @DtoUpdateHidden
+  updatedAt   DateTime  @updatedAt @db.Timestamptz()
+
+  @@map("outbox_messages")
+}
